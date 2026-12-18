@@ -10,7 +10,7 @@ This repository provides a zero-dependency Python 3 replication suite and intera
 
 ### Relation to Convergent 2026 Literature & Distinct Contributions
 
-Recent 2026 studies have independently converged on layout-driven slot mechanics and raw cross-line mutual-information collapse in MS 408—most notably **Per E. Kummervold (Dec 2026, `arXiv:2612.17262`, *"Combinatorial grammar without lexical conservation in the Voynich codex"*)** on page-top `p/f` headroom plumes, right-margin slot overwrites, illustration-boundary adaptations, and five-hand line-break decoupling, as well as **RocSite (2026, `solvedvoynich.com`)** on 3-pool combinatorics and raw cross-line MI.
+Recent 2026 studies have independently converged on layout-driven slot mechanics and raw cross-line mutual-information collapse in MS 408—most notably **Per E. Kummervold (Dec 2026, `arXiv:2612.17262`, *"Combinatorial grammar without lexical conservation in the Voynich codex"*)** on page-top `p/f` headroom plumes, right-margin slot overwrites, illustration-boundary adaptations, and five-hand line-break decoupling.
 
 Building on that convergent baseline (and foundational findings by Currier 1976, Stolfi, Davis 2020, and Bowern & Lindemann 2021), this repository contributes three specific extensions:
 
@@ -62,7 +62,7 @@ Folios `f18v` and `f23r` depict two unrelated full-page plants, yet sit on oppos
 
 Within a single scribe and Currier dialect, rare stem selection tracks the physical workbench session on an unfolded skin rather than the botanical subject painted on the leaf:
 
-- **Scan & damage check (`f102r2`):** The oblique tear along the bottom margin of `f102r2` passes underneath the painted roots; all three 5-line recipe paragraphs (`f102r2.2`–`f102r2.20`, each ending cleanly with `<$>`) and both fragment labels (`<f102r2.21,@Lf> koldarod` and `<f102r2.22,@Lf> odalydary`) remain completely intact.
+- **Row-by-row layout & bottom-tear control (`f102r2`):** In Quire 19, recipe paragraphs sit *underneath* each row of plant fragments: Paragraph 1 sits intact beneath Row 1 (Fragments 205 = `f47v` and 206 = `f32v`), Paragraphs 2–3 sit intact beneath Row 2 (including Fragment 209 = `f53r`), while Row 3 (Fragments 212 = `f18v` and 213 = `f23r`, labeled `koldarod` and `odalydary`) sits directly above the torn bottom margin where a fourth paragraph could conceivably have been lost. Controlling for that tear directly: Row 1's `f47v` matches its unrelated Quire 6 skin-mate `f42v` (`$Q=F $B=2`) at **0.0853** while dropping to **0.0318** against `f102r2`'s intact Row 1/2 prose, and excluding both Row 3 pairs (`f18v` and `f23r`) leaves **25 fully intact twin pairs** at **0.0458 vs. 0.0457 +/- 0.0059 (`Z = +0.01, p = 0.4777`)**.
 - **Concrete EVA examples verified in `ZL3b-n.txt`:** `qokeees` occurs only twice across all 112 Hand 1 / Currier A folios—on `<f18v.6,+P0>` and `<f23r.9,+P0>` (two unrelated plants on opposite halves of Quire 3 Bifolio 2)—and zero times on `f102r2`. Similarly, standalone `chkchy` appears on only 5 folios in the entire manuscript, four of which form two conjugate Hand 1 bifolio pairs (`<f18v.3>` + `<f23r.10>` on Quire 3 Bifolio 2, and `<f42v.4>/<f42v.12>` + `<f47v.3>` on Quire 6 Bifolio 2, whose `f47v` plant is also re-drawn on `f102r2` as Fragment 205), yet `chkchy`, `qokshy` (`<f18v.3>`, `<f23r.8>`), `daiir` (`<f18v.5>`, `<f23r.8>`), and `ykchy` (`<f18v.5>`, `<f23r.8>`) are all absent from `f102r2`. Meanwhile, neither `koldarod` nor `odalydary` (nor any of `f102r2`'s seven labels) recurs as a stem anywhere in `f102r2`'s recipes.
 
 ---
@@ -152,7 +152,7 @@ Loaded ZL3b-n.txt: 206 prose folios/panels, 35,021 prose tokens.
 
 - **Manuscript Scans:** Courtesy of the **Beinecke Rare Book and Manuscript Library, Yale University** (`MS 408`, Public Domain CC0).
 - **Transliteration Corpus:** René Zandbergen and Gabriel Landini, *EVA & IVTFF v2.0 Transliteration (`ZL3b-n.txt`)*, maintained at [voynich.nu](https://www.voynich.nu/transcr.html). Cross-checked against Takeshi Takahashi (`IT2a`) and Glen Claston (`GC2a v101`).
-- **Foundational Scholarship:** Builds upon Prescott Currier (1976) on line-bounded behavior and A/B dialects; Mary D'Imperio (1978) on marginal key columns; Hugh O'Neill, Theodor Petersen, Jorge Stolfi, and René Zandbergen on Herbal–Pharmaceutical botanical twin correspondences; Lisa Fagin Davis (2020) on the five paleographic hands (`Hands 1–5`); Claire Bowern and Luke Lindemann (2021); Torsten Timm and Andreas Schinner (2020); Gordon Rugg (2004); Michael Greshko (2025); RocSite (2026); and Per E. Kummervold (2026, `arXiv:2612.17262`).
+- **Foundational Scholarship:** Builds upon Prescott Currier (1976) on line-bounded behavior and A/B dialects; Mary D'Imperio (1978) on marginal key columns; Hugh O'Neill, Theodor Petersen, Jorge Stolfi, and René Zandbergen on Herbal–Pharmaceutical botanical twin correspondences; Lisa Fagin Davis (2020) on the five paleographic hands (`Hands 1–5`); Claire Bowern and Luke Lindemann (2021); Torsten Timm and Andreas Schinner (2020); Gordon Rugg (2004); Michael Greshko (2025); and Per E. Kummervold (2026, `arXiv:2612.17262`).
 
 ---
 
