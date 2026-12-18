@@ -8,6 +8,16 @@ This repository provides a zero-dependency Python 3 replication suite and intera
 
 ![Visual-Twin Double Dissociation: f18v and f23r on one unfolded Quire 3 calfskin versus both plants re-drawn together on f102r2](./images/callout_f18v_f23r_f102r2_twins.jpg)
 
+### Relation to Convergent 2026 Literature & Distinct Contributions
+
+Recent 2026 studies have independently converged on layout-driven slot mechanics and raw cross-line mutual-information collapse in MS 408—most notably **Per E. Kummervold (Dec 2026, `arXiv:2612.17262`, *"Combinatorial grammar without lexical conservation in the Voynich codex"*)** on page-top `p/f` headroom plumes, right-margin slot overwrites, illustration-boundary adaptations, and five-hand line-break decoupling, as well as **RocSite (2026, `solvedvoynich.com`)** on 3-pool combinatorics and raw cross-line MI.
+
+Building on that convergent baseline (and foundational findings by Currier 1976, Stolfi, Davis 2020, and Bowern & Lindemann 2021), this repository contributes three specific extensions:
+
+1. **External Referentiality Double Dissociation (`test_referentiality.py`):** Internal line-break and slot-overwrite mechanics alone cannot rule out a line-bounded semantic herbal codebook in which each line records a self-contained note about the depicted plant. Pitting **within-page ingredient labels (`@Lf/@Lp/@L0`)** and **27 cross-quire Petersen/Stolfi Herbal <-> Pharmaceutical "visual twin" plant pairs** directly against **unfolded physical calfskin sessions** inside Hand 1 / Currier A shows that rare stems fail to track either labeled ingredients (`Z = +0.13`) or re-drawn identical plants (`Z = -0.08`, including the `f18v` + `f23r` -> `f102r2` double-plant test), while tracking unrelated plants drafted on the same unfolded calfskin (`Z = +7.29`; `Z = +2.80` deduplicated within-quire).
+2. **Allograph-Stripped Cross-Line Mutual Information (`reproduce.py`):** Rather than measuring raw boundary MI where positional margin allographs (`y-` starters, top-line `p/f` plumes, `-am/-om/-m/-dy` closers) could mask underlying lexical continuity, stripping positional margin calligraphy without collapsing interior `-edy` confirms a **92.2% drop** on `Last -> First` and a **100% drop** (`-0.00052` bits) on skip-opener `Last -> 2ndWord`.
+3. **Hybrid Shared Table + ~15% On-Page Recency Cache & Joint Two-Slot Coupling (`reproduce.py`):** Using algebraically disjoint non-empty-Core Dirichlet PMI (`r = +0.9138, Z = +11.43`; `76.15%` exact Scribe 2/3 word overlap), shuffle-centered Empirical-Bayes joint interior transitions (`r1 != r2` and `c1 != c2`, `Z = +7.73`), `1.70x–2.04x` one-way `sh- -> qo-` asymmetry across Hands 1–3, and 50/50 Scribe 3 holdout cross-entropy (`6.596` bits/word hybrid vs. `7.397` pure self-citation), we separate shared workshop tables + local ~15% recency drift from both memoryless table sampling and table-free self-citation.
+
 ---
 
 ## Quickstart (Zero External Dependencies)
@@ -142,7 +152,7 @@ Loaded ZL3b-n.txt: 206 prose folios/panels, 35,021 prose tokens.
 
 - **Manuscript Scans:** Courtesy of the **Beinecke Rare Book and Manuscript Library, Yale University** (`MS 408`, Public Domain CC0).
 - **Transliteration Corpus:** René Zandbergen and Gabriel Landini, *EVA & IVTFF v2.0 Transliteration (`ZL3b-n.txt`)*, maintained at [voynich.nu](https://www.voynich.nu/transcr.html). Cross-checked against Takeshi Takahashi (`IT2a`) and Glen Claston (`GC2a v101`).
-- **Foundational Scholarship:** Builds upon Prescott Currier (1976) on line-bounded behavior and A/B dialects; Mary D'Imperio (1978) on marginal key columns; Hugh O'Neill, Theodor Petersen, Jorge Stolfi, and René Zandbergen on Herbal–Pharmaceutical botanical twin correspondences; Lisa Fagin Davis (2020) on the five paleographic hands (`Hands 1–5`); Claire Bowern and Luke Lindemann (2021); Torsten Timm and Andreas Schinner (2020); Gordon Rugg (2004); and Michael Greshko (2025).
+- **Foundational Scholarship:** Builds upon Prescott Currier (1976) on line-bounded behavior and A/B dialects; Mary D'Imperio (1978) on marginal key columns; Hugh O'Neill, Theodor Petersen, Jorge Stolfi, and René Zandbergen on Herbal–Pharmaceutical botanical twin correspondences; Lisa Fagin Davis (2020) on the five paleographic hands (`Hands 1–5`); Claire Bowern and Luke Lindemann (2021); Torsten Timm and Andreas Schinner (2020); Gordon Rugg (2004); Michael Greshko (2025); RocSite (2026); and Per E. Kummervold (2026, `arXiv:2612.17262`).
 
 ---
 
