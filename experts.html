@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Technical Monograph, Null Models &amp; Replication Protocol — MS 408 Workshop Forensics</title>
+  <meta name="description" content="Complete mathematical formulation, calibrated blind cipher benchmarks, permutation null models, 10-metric generative evaluation, codicological reconstruction, and scholarly bibliography for Beinecke MS 408." />
+  <link rel="stylesheet" href=\"./styles.css" />
+</head>
+<body>
+
+  <nav class="site-nav" aria-label="Technical Navigation">
+    <div class="nav-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark">408</span>
+        <span>MS 408 Workshop Forensics <small style="font-weight:400; color:var(--ink-muted);">/ Technical Appendix</small></span>
+      </a>
+      <div class="nav-links">
+        <a href="./">&larr; Plain-English Visual Guide</a>
+        <a href="#corpus">Corpus</a>
+        <a href="#ciphers-tech">Ciphers</a>
+        <a href="#linewrap-tech">Line-Wrap MI</a>
+        <a href="#bayes-tech">10-Metric Eval</a>
+        <a href="#strike14">Bifolio Order</a>
+        <a href="#controls-tech">Control Models</a>
+        <a href="#refs">References</a>
+        <a href=\"./data/forensic_data.json" class="nav-cta" target="_blank" rel="noopener">Download JSON &darr;</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <div class="eyebrow">Cryptanalytic &amp; Codicological Technical Specification</div>
+      <h1 style="max-width:880px;">Mathematical Formulation, Calibrated Positive Controls &amp; Reproducibility Protocol</h1>
+      <div class="author-byline">
+        Author: <strong>Hinds</strong> &middot; MS 408 Workshop Forensics (2026) &middot; Corpus: Zandbergen&ndash;Landini <code>ZL3b-n.txt</code> (37,858 raw clean EVA tokens, 8,376 unique types across 227 panels / 213 Beinecke IIIF scans)
+      </div>
+      <p class="hero-lead" style="max-width:860px;">
+        This technical appendix documents the formal hypothesis tests, stratified permutation null models, blind positive controls, and generative simulations underlying our characterization of <strong>Beinecke MS 408</strong> as a <strong>five-scribe, line-framed two-chart (<span class="eva">Table A</span> / <span class="eva">Table B</span>) workshop artifact</strong> produced c. 1404&ndash;1438.
+      </p>
+      <div class="hero-actions">
+        <a href=\"./reproduce.py" class="btn btn-primary" target="_blank" rel="noopener">reproduce.py (Mechanics)</a>
+        <a href=\"./test_referentiality.py" class="btn btn-primary" target="_blank" rel="noopener">test_referentiality.py (Visual Twins &amp; Labels)</a>
+        <a href=\"./data/ZL3b-n.txt" class="btn btn-secondary" target="_blank" rel="noopener">Raw ZL3b-n.txt (402 KB)</a>
+        <a href=\"./data/forensic_data.json" class="btn btn-secondary" target="_blank" rel="noopener">forensic_data.json</a>
+        <a href="./" class="btn btn-secondary">&larr; Return to Visual Guide</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- 1. Zero-Collapse Raw Corpus Protocol -->
+    <section id="corpus" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Section 1 &middot; Data Hygiene &amp; Stratification</div>
+          <h2>Zero-Collapse Raw Corpus Protocol (37,858 Clean EVA Tokens, 8,376 Unique Types)</h2>
+          <p class="section-lead">
+            To eliminate confirmation bias from pre-collapsing suspected allographs or pooling distinct scribes, all primary statistical tests in Strikes 11&ndash;14 operate directly on <strong>100% raw uncollapsed EVA tokens</strong> (<code>tokens_clean</code> from <code>ZL3b-n.txt</code>: <code>37,858</code> tokens across <code>227</code> transcribed panels on <code>213</code> archival scan canvases, yielding <code>8,376</code> unique raw word types, excluding uncertain bracketed readings <code>[...]</code>/<code>?</code> and non-Voynichese marginalia).
+          </p>
+        </div>
+
+        <div class="verdict-grid">
+          <div class="card">
+            <span class="card-badge badge-blue">Stratified Permutation Nulls</span>
+            <h3>Controlling for Scribe Hand, Currier Dialect &amp; Line Coordinates</h3>
+            <p>
+              Every distributional, morphological, and diagram-coupling hypothesis is evaluated against <code>10,000</code> Monte Carlo permutations restricted strictly <strong>within homogeneous strata</strong>: Lisa Fagin Davis's five paleographic hands (<code>$H=1..5</code>, plus inline <code>&lt;@H=2/3&gt;</code> on <code>f115r</code>), Currier dialect (<code>$L=A,B</code>), codicological section, and physical locus coordinate <code>(ParLine1 vs. Interior, LineFirst vs. LineMid vs. LineLast)</code>, with Benjamini-Hochberg False Discovery Rate (<code>BH-FDR q</code>) correction across simultaneous families.
+            </p>
+          </div>
+          <div class="card">
+            <span class="card-badge badge-green">Zero-Rule Structural Invariant</span>
+            <h3>1D Topological Character Precedence: 81.43% (Single-Template Regime) vs. 62.55%&ndash;67.91% Polysyllabic</h3>
+            <p>
+              Maximizing directed within-word character pair compliance <code>max_&pi; &Sigma;_{u&prec;v} C(u&rarr;v) / &Sigma;_{u&ne;v} C(u,v)</code> over 1D alphabet permutations <code>&pi;</code> yields <strong><code>81.43%&ndash;83.60%</code></strong> on Raw Voynich EVA (<code>82.32%&ndash;84.67%</code> on true 1-pen-glyph atomic tokens and <code>81.31%</code> when all <code>2,869</code> uncertain <code>,</code> gaps are merged), vs. <strong><code>62.55%&ndash;67.91%</code></strong> across all polysyllabic European, Semitic, and Agglutinative languages (Hebrew <code>62.55%</code>, Latin <code>63.47%</code>, 15c Hungarian <code>64.63%</code>, Old Czech <code>64.73%</code>, Northern Italian <code>65.01%</code>, Bavarian MHG <code>66.56%</code>, Turkish <code>67.14%</code>, Occitan <code>67.91%</code>). Only space-separated East Asian monosyllabic templates match or exceed this bound (Vietnamese Telex <code>78.16%/80.15%</code>, Mandarin Pinyin <code>90.89%&ndash;96.12%</code>), which are then eliminated by 9-token line-wrap Excess MI retention (Mandarin <code>74.1%&ndash;98.6%</code>, Vietnamese <code>97.7%&ndash;107.0%</code>, Tibetan <code>95.3%</code> vs. Voynich <code>0%</code>) and length-matched <code>len &ge; 4</code> paradigm runs (Voynich <code>68.59/10k</code> vs. East Asian <code>5.25&ndash;20.49/10k</code>; Strike 15A).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Calibrated Cipher & Steganography Elimination -->
+    <section id="ciphers-tech" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Section 2 &middot; Cryptanalytic Falsification</div>
+          <h2>Calibrated Benchmarks Across 11 Languages, 112 Dynamic &amp; Line-Resetting Cells &amp; 2,700+ Raw SA Runs</h2>
+          <p class="section-lead">
+            Across Rounds 8&ndash;13, <strong>11 historical languages</strong> were evaluated: 6 prime zero-collapse corpora (<em>Medieval Medical Latin, 15c Bavarian/MHG, Northern Italian, Old Occitan/Catalan, 15c Old Czech, Medieval Hebrew</em>) and 5 additional Eurasian sweeps (<em>15c Old Hungarian, Medieval Arabic star/medical lexica, 15c Abbreviated Apothecary Latin Shorthand, Classical Persian Tibb, and Middle Mandarin Bencao/Fanqie</em>). Dynamic and line-resetting benchmarks span <strong><code>112</code> homogeneous single-hand/dialect slice &times; language cells</strong> (<code>80</code> in Strike 12A + <code>32</code> in Strike 12D; slice lengths <code>1,500&ndash;10,820</code> clean tokens per homogeneous stratum), each evaluated against <code>20</code> re-optimized within-line word-shuffled nulls.
+          </p>
+        </div>
+
+        <div class="callout" style="margin-bottom:1.1rem;">
+          <strong>Key-Space Cardinality &amp; Objective Specification:</strong> Verbose homophonic Naibbe models (<code>11C-2, 12A-1/2, 12D-1/2</code>) partition raw Voynich word types into a <code>98</code>-symbol two-slot key space (<code>49 Head &times; 49 Tail</code> surface morpheme classes; doubled to <code>196</code> symbols in dual-table <code>12A-2</code>) mapped onto <code>20&ndash;24</code> normalized medieval alphabet letters (plus an explicit <code>NULL</code> plaintext emission in <code>12D-1</code> allowing <code>45%</code> 1-letter unigrams + <code>55%</code> 2-letter resliced bigrams across spaces). Simulated annealing maximizes a joint space-free character 4-gram log-likelihood + unigram KL penalty + Viterbi dynamic-programming dictionary segmentation score (<code>DP &ge; 4</code> character words, <code>DP &ge; 5</code> on 3-slot syllabaries), calibrated first on blind-encrypted 15c held-out passages of identical token length.
+        </div>
+
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Experiment ID</th>
+                <th>Cipher / Steganography Model</th>
+                <th>Cells &amp; Runs</th>
+                <th>Blind 15c Positive Control Recovery</th>
+                <th>Raw Voynich vs. Re-Optimized Within-Line Shuffled Null</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>Strike 11A</code></td>
+                <td>Unconstrained <code>S_64</code> Codebook / Nomenclator Isomorphism (zero POS locks)</td>
+                <td>648 SA runs on <code>64&times;64</code> raw transition + PPMI tensors</td>
+                <td><code>100.0%</code> Top-24 exact role recovery (<code>z = +24.08&sigma;</code>)</td>
+                <td><code>z = -0.46&sigma;..+2.44&sigma;</code>; <code>0 / 64</code> bootstrap-stable node locks (max <code>26.7%</code>)</td>
+              </tr>
+              <tr>
+                <td><code>Strike 11C-1</code></td>
+                <td>Raw Uncollapsed <code>16 &times; 18 &times; 18</code> Positional Syllabary (6 prime languages)</td>
+                <td>384 parallel SA runs</td>
+                <td><code>99.0%&ndash;100.0%</code> exact dictionary words</td>
+                <td><code>0.0%&ndash;2.0%</code> multi-syllable dictionary words (null <code>1.2%</code>)</td>
+              </tr>
+              <tr>
+                <td><code>Strike 11C-2</code></td>
+                <td>Static 2-Letter Verbose Naibbe / Bigram Cipher</td>
+                <td>252 calibrated char 4-gram SA runs</td>
+                <td><code>99.56%&ndash;100.00%</code> exact (<code>z = +73.4&sigma;..+187.7&sigma;</code>)</td>
+                <td><code>z = -1.58&sigma;..+2.76&sigma;</code> across all homogeneous hand/dialect slices</td>
+              </tr>
+              <tr>
+                <td><code>Strike 12A-1/2</code></td>
+                <td>Alberti Cyclic-Shift Naibbe (<code>K = 2..17</code>, incl. <code>f57v K=17</code>) &amp; 196-Sym Dual-Table</td>
+                <td><strong>64 Voynich cells</strong> (32+32), 1,280 C-SA runs</td>
+                <td><code>29 / 32</code> blind controls solved at <code>99.12%&ndash;100.00%</code></td>
+                <td><code>64 / 64</code> Voynich cells flat (mean <code>z = +0.34&sigma;</code> and <code>+0.37&sigma;</code>)</td>
+              </tr>
+              <tr>
+                <td><code>Strike 12A-3</code></td>
+                <td>Trithemius <em>Ave Maria</em> Polyphonic Columnar Substitution (1-word = 1-letter)</td>
+                <td><strong>16 Voynich cells</strong>, 176 SA runs</td>
+                <td><code>100.0%</code> exact recovery on blind 15c columnar controls</td>
+                <td><code>16 / 16</code> Voynich cells flat (mean <code>z = -1.43&sigma;</code>)</td>
+              </tr>
+              <tr>
+                <td><code>Strike 12D-1</code></td>
+                <td>Greshko (2025) Mixed <code>45%</code> 1-Letter (Null-Slot) + <code>55%</code> 2-Letter Reslicing Naibbe (Par &amp; Line-Reset)</td>
+                <td><strong>16 Voynich cells</strong> (8 par + 8 line-reset), 312 C-SIMD runs</td>
+                <td><code>8 / 8</code> blind controls solved at <code>99.65%&ndash;100.00%</code> (<code>z_dp = +17.9&sigma;..+32.7&sigma;</code>)</td>
+                <td><code>16 / 16</code> Voynich cells flat: <code>z = -0.98&sigma;..+2.04&sigma;</code>, <code>z_dp &le; +1.93&sigma;</code></td>
+              </tr>
+              <tr>
+                <td><code>Strike 12D-2</code></td>
+                <td>Horizontal Line-Slot Cipher (<code>Slot 0..9</code>) &amp; Line-Resetting Progressive Wheel</td>
+                <td><strong>16 Voynich cells</strong> (8+8), 312 C-SIMD runs</td>
+                <td><code>8 / 8</code> blind controls solved at <code>99.48%&ndash;100.00%</code></td>
+                <td><code>16 / 16</code> Voynich cells flat: <code>z = -0.92&sigma;..+1.83&sigma;</code>, <code>z_dp &le; +2.51&sigma;</code></td>
+              </tr>
+              <tr>
+                <td><code>Strike 13-3 &amp; 15B</code></td>
+                <td>Acrostic, Isolated Single-Slot (<code>Core_18, Prefix_16, Ending_18</code>), 2D <code>(&Delta;r,&Delta;c)</code> Jump &amp; 5-Bit Baconian Allograph Bitstreams</td>
+                <td>5 acrostics + 44 single-slot/jump cells + 15 bitstreams (<code>905&ndash;12,754</code> bits)</td>
+                <td><code>93.8%&ndash;95.8%</code> acrostics; <code>85.6%&ndash;91.1%</code> Core-only (<code>Z = +31.5..+51.5&sigma;</code>); <code>90.0%</code> 5-bit Baconian (<code>Z = +32.0&sigma;</code>)</td>
+                <td>All isolated slots, 2D jumps &amp; bitstreams flat at local shuffle noise (<code>Core17_NonBare Z = -1.06..+1.92</code>; <code>zlib Z = -1.82..+1.04</code>)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Line-Wrap Memory Wipe & Cross-Scribe Geometry -->
+    <section id="linewrap-tech" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Section 3 &middot; Line-Level Markov Reset &amp; Out-of-Sample Chart Validation</div>
+          <h2>Mid-Paragraph Line-Wrap Discontinuity &amp; Blind Scribe-2 &rarr; Scribe-3 Chart Prediction</h2>
+          <p class="section-lead">
+            Extending Currier's (1976) observation of line-level boundary rules, we isolate <code>753</code> multi-line paragraphs containing <code>29,762</code> within-line adjacent word pairs and <code>3,351</code> mid-paragraph line wraps (<code>Last(L) &rarr; First(L+1)</code>).
+          </p>
+        </div>
+
+        <div class="verdict-grid">
+          <div class="card">
+            <span class="card-badge badge-red">Result 1 &middot; Mid-Paragraph Reset</span>
+            <h3>Woolf <code>Z = +4.32</code>, 10k-Shuffle <code>Z = +11.74</code> &amp; 99.6%&ndash;100% Excess MI Loss</h3>
+              <p>
+                Within multi-line paragraphs, raw <code>sh- &rarr; qo-</code> firing drops from <code>O/E = 1.991</code> within lines (<code>866 / 435.0</code>, <code>OR = 2.76</code>, <code>p = 6.66 &times; 10<sup>-104</sup></code>; note <code>879 / 427.6</code> across all <code>32,511</code> prose within-line pairs and <code>897</code> across all <code>227</code> panels incl. ring/diagram loci) to <code>O/E = 0.813</code> across mid-paragraph wraps (<code>14 / 17.2</code>, <code>OR = 0.78</code>, <code>p = 0.506</code>). Parametric 2&times;2 difference in log-odds gives <strong>Woolf <code>Z = +4.32 (p = 1.54 &times; 10<sup>-5</sup>)</code></strong>, while <code>10,000</code> within-paragraph word-order shuffles give <strong>Permutation <code>Z = +11.74 (p &lt; 0.0001)</code></strong>. Skip-margin pairs (<code>2ndLast &rarr; First</code>, <code>Last &rarr; 2nd</code>) stay flat (<code>0.96&times;&ndash;1.16&times;</code>).
+              </p>
+              <p style="margin-bottom:0; font-size:0.88rem; color:var(--ink-muted);">
+                <strong>Stratified Excess Mutual Information:</strong> Defining finite-sample bias-corrected sequential MI across homogeneous <code>(Dialect &times; Section)</code> strata <code>s</code> as <code>&Delta;I = &Sigma;<sub>s</sub> P(s)[&Icirc;<sub>obs</sub>(C<sub>t</sub>; C<sub>t+1</sub> | s) &minus; E<sub>&pi;|s</sub>&Icirc;<sub>&pi;</sub>(C<sub>t</sub>; C<sub>t+1</sub> | s)]</code> (sample-matched at <code>N = 3,351</code> against <code>1,000</code> within-stratum margin-preserving shuffles <code>&pi;</code>), Top-100 boundary-stripped word classes (<code>norm_strict</code>, <code>K = 101</code>) drop from <strong><code>0.0571 bits</code></strong> within-line to <strong><code>-0.0038 bits</code></strong> across mid-paragraph wraps (<strong><code>100%</code> loss, <code>p = 0.617</code></strong>), and <code>(PrefixSlot &times; EndingSlot)</code> classes drop from <strong><code>0.1222 bits</code></strong> to <strong><code>0.0005 bits</code></strong> (<strong><code>99.58%</code> loss, <code>p = 0.47</code></strong>), vs. <code>96.3%&ndash;111.5%</code> retention across the 6 authentic 15c herbal/medical corpora wrapped into matched 9-word manuscript lines (and <code>96.0%</code> on synthetic shorthand ledger <code>Model 1</code>).
+              </p>
+          </div>
+          <div class="card">
+            <span class="card-badge badge-green">Result 2 &middot; Levenshtein-Free Cross-Scribe &amp; Vellum Tests</span>
+            <h3>Scribe 2 &rarr; Scribe 3 Blind Prediction (<code>Z<sub>lev-free</sub> = +4.81</code>) + Pre-Painted Plant &amp; Headroom Tests</h3>
+            <p>
+              2-Opt 3D <code>(Prefix, Medial, Ending)</code> seriation trained 100% on Scribe 2 predicts Scribe 3's held-out steps at <code>34.46%</code> vs. <code>10.72%</code> random grids (<code>Z = +7.39</code>). Crucially, eliminating <code>Lev &le; 2</code> string-similarity pre-filtering altogether (Strike 15E) confirms that Scribe 2's <strong>unfiltered off-diagonal 16&times;16 transition PPMIs</strong> predict Scribe 3 blind at <strong><code>r = +0.473</code> vs. within-line shuffle null <code>+0.250 &plusmn; 0.0464</code> (<code>Z<sub>lev-free</sub> = +4.81, p &lt; 0.0001</code>; i.i.d. unigram <code>+0.186</code>)</strong>. Furthermore (Strike 15C/E): (1) at fixed Word <code>#2..5</code>, squeezed 2&ndash;5 word lines beside pre-painted plants jump <strong><code>2.87&times;</code></strong> in <code>-am/-m/-dy</code> closers (<code>19.55% vs. 6.82%, OR = 3.32, p = 1.27 &times; 10<sup>-7</sup></code>); (2) jumping horizontally over <code>742</code> <code>&lt;-&gt;</code> mid-line plant stems triggers <code>4.32&times;</code> <code>y-</code> openers while keeping <code>85.1%</code> chart Excess MI; and (3) <em>interior</em> Words 2+ of Paragraph Line 1 carry <strong><code>14.67&times;</code></strong> more <code>p/f</code> plumes than Lines 2+ (<code>18.73% vs. 1.28%</code>), refuting spoken glossolalia (<code>0.98&times;&ndash;1.00&times;</code>).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 10-Metric Generative Showdown -->
+    <section id="bayes-tech" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Section 4 &middot; Generative Model Evaluation (Strike 12C-4)</div>
+          <h2>10-Metric Synthetic Manuscript Scorecard: 10 / 10 Closer (<code>RMSE<sub>z</sub> = 1.11&sigma;</code> vs. <code>9.49&sigma;</code>)</h2>
+          <p class="section-lead">
+            Full 37,858-word synthetic manuscripts (5 random seeds per model: mean <code>&mu;&#772;<sub>m</sub></code>, across-seed SD <code>s<sub>m</sub></code>) evaluated against 30 folio-block bootstrap SEs across 10 structural diagnostics: <strong>Model 1</strong> (15c Homophonic Medical Shorthand / Verbose Cipher) vs. <strong>Model 2</strong> (5-Scribe Line-Framed 2-Chart Workshop Generator). Each metric uses regularized evaluation tolerance <code>&sigma;<sub>tol</sub> = max(SE<sub>block</sub>, 0.05|y<sub>obs</sub>|, &sigma;<sub>abs,min</sub>)</code> (preventing tiny character-level SEs on 37k tokens from over-penalizing macro-scale comparison, listed explicitly in Column 3 below), yielding standardized error <code>z<sub>m</sub> = (&mu;&#772;<sub>m</sub> &minus; y<sub>obs</sub>) / &sigma;<sub>tol</sub></code> and Gaussian predictive log-Bayes factor <code>&Delta;log<sub>10</sub>BF<sub>21</sub> = log<sub>10</sub> N(y<sub>obs</sub> | &mu;&#772;<sub>2</sub>, &sigma;<sub>tol</sub><sup>2</sup> + s<sub>2</sub><sup>2</sup>) &minus; log<sub>10</sub> N(y<sub>obs</sub> | &mu;&#772;<sub>1</sub>, &sigma;<sub>tol</sub><sup>2</sup> + s<sub>1</sub><sup>2</sup>)</code>. Note that even if a modified cipher explicitly builds in line-resetting dual tables to match <code>M9</code> and <code>M10</code> by construction, it still fails on word-length kurtosis (<code>M3</code>), exact adjacent repeats (<code>M4</code>), 3+ and 4+ minimal-edit run cascades (<code>M5, M6</code>), and blind Viterbi plaintext recovery (<code>Strike 12D-1/2</code>). (Minor stratum notes: <code>M8 = 1.0871</code> evaluates prose-paragraph lines vs. <code>1.0573</code> across all 227 loci; <code>M9 = 2.16% &plusmn; 7.62%</code> evaluates unstripped Top-80 token MI vs. Section 3's boundary-stripped class MI <code>-6.6%&ndash;0.42%</code>.)
+          </p>
+        </div>
+
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Diagnostic Metric</th>
+                <th>Observed Voynich (&plusmn; Block SE)</th>
+                <th>Eval. Tolerance (<code>&plusmn;&sigma;<sub>tol</sub></code>)</th>
+                <th>Model 1: 15c Cipher / Shorthand (<code>&mu;&#772;<sub>1</sub> &plusmn; s<sub>1</sub></code>, <code>z<sub>1</sub></code>)</th>
+                <th>Model 2: 2-Chart Workshop Walk (<code>&mu;&#772;<sub>2</sub> &plusmn; s<sub>2</sub></code>, <code>z<sub>2</sub></code>)</th>
+                <th>Marginal <code>&Delta;log<sub>10</sub> BF</code></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>M1</code> Unique Raw Word Types</td><td><code>8,376.0 (&plusmn;216.6)</code></td><td><code>&plusmn;418.8</code></td><td><code>7,526.2 &plusmn; 36.3 (-2.03&sigma;)</code></td><td><strong><code>7,620.0 &plusmn; 62.3 (-1.81&sigma;)</code></strong></td><td><code>+0.19</code></td></tr>
+              <tr><td><code>M2</code> Cond. Char Entropy <code>H(c2|c1)</code></td><td><code>2.1588 (&plusmn;0.0153)</code></td><td><code>&plusmn;0.1079</code></td><td><code>2.2491 &plusmn; 0.0005 (+0.84&sigma;)</code></td><td><strong><code>2.2386 &plusmn; 0.0034 (+0.74&sigma;)</code></strong></td><td><code>+0.03</code></td></tr>
+              <tr><td><code>M3</code> Word-Length Excess Kurtosis</td><td><code>+2.2162 (&plusmn;0.3515)</code></td><td><code>&plusmn;0.3515</code></td><td><code>-0.0722 &plusmn; 0.0092 (-6.51&sigma;)</code></td><td><strong><code>+2.0044 &plusmn; 0.4018 (-0.60&sigma;)</code></strong></td><td><code>+8.98</code></td></tr>
+              <tr><td><code>M4</code> Exact Adjacent Repeat %</td><td><code>0.886% (&plusmn;0.065%)</code></td><td><code>&plusmn;0.120%</code></td><td><code>0.017% &plusmn; 0.005% (-7.24&sigma;)</code></td><td><strong><code>0.711% &plusmn; 0.039% (-1.46&sigma;)</code></strong></td><td><code>+10.92</code></td></tr>
+              <tr><td><code>M5</code> Distinct 3+ Min-Edit Runs / 10k</td><td><code>101.81 (&plusmn;5.50)</code></td><td><code>&plusmn;8.00</code></td><td><code>7.50 &plusmn; 1.31 (-11.79&sigma;)</code></td><td><strong><code>85.02 &plusmn; 6.51 (-2.10&sigma;)</code></strong></td><td><code>+28.70</code></td></tr>
+              <tr><td><code>M6</code> Distinct 4+ Min-Edit Runs / 10k</td><td><code>14.15 (&plusmn;1.89)</code></td><td><code>&plusmn;2.00</code></td><td><code>0.12 &plusmn; 0.15 (-7.01&sigma;)</code></td><td><strong><code>12.06 &plusmn; 2.14 (-1.05&sigma;)</code></strong></td><td><code>+10.34</code></td></tr>
+              <tr><td><code>M7</code> Min-Edit Shrink Symmetry %</td><td><code>53.37% (&plusmn;1.02%)</code></td><td><code>&plusmn;2.669%</code></td><td><code>44.50% &plusmn; 2.51% (-3.32&sigma;)</code></td><td><strong><code>53.17% &plusmn; 1.03% (-0.07&sigma;)</code></strong></td><td><code>+1.38</code></td></tr>
+              <tr><td><code>M8</code> Same-Line <code>e/ee</code> Variatio O/E</td><td><code>1.0871 (&plusmn;0.0490)</code></td><td><code>&plusmn;0.0800</code></td><td><code>1.1371 &plusmn; 0.1343 (+0.63&sigma;)</code></td><td><strong><code>1.1113 &plusmn; 0.0861 (+0.30&sigma;)</code></strong></td><td><code>+0.14</code></td></tr>
+              <tr><td><code>M9</code> Mid-Par Line-Wrap MI Retention</td><td><code>2.16% (&plusmn;7.62%)</code></td><td><code>&plusmn;7.622%</code></td><td><code>95.72% &plusmn; 27.20% (+12.28&sigma;)</code></td><td><strong><code>-1.14% &plusmn; 47.72% (-0.43&sigma;)</code></strong></td><td><code>+2.15</code></td></tr>
+              <tr><td><code>M10</code> Currier A/B Graph Iso / Overlap</td><td><code>1.0761 (&plusmn;0.0664)</code></td><td><code>&plusmn;0.1000</code></td><td><code>3.1985 &plusmn; 0.0359 (+21.22&sigma;)</code></td><td><strong><code>1.0298 &plusmn; 0.0662 (-0.46&sigma;)</code></strong></td><td><code>+86.55</code></td></tr>
+            </tbody>
+            <tfoot>
+              <tr style="background:var(--verdigris-soft); font-weight:700;">
+                <td>Composite 10-Metric Summary</td>
+                <td>37,858 Tokens</td>
+                <td>5 Seeds / Model</td>
+                <td>0 / 10 Closer (<code>RMSE<sub>z</sub> = 9.49&sigma;</code>)</td>
+                <td>10 / 10 Closer (<code>RMSE<sub>z</sub> = 1.11&sigma;</code>, 8.55&times; reduction)</td>
+                <td>Sum <code>+149.39</code> (LOO min <code>+62.84</code>)</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Strike 14 Bifolio & Unbound Production Sequence -->
+    <section id="strike14" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Section 5 &middot; Codicological &amp; Table-Drift Reconstruction (Strike 14)</div>
+          <h2>Physical Bifolio Collation, Unfolded-Sheet Drafting Evidence &amp; Blind Odd&rarr;Even Line Seriation</h2>
+          <p class="section-lead">
+            Parsing all codicological headers and inline hand switches (<code>$Q=A..T</code>, <code>$P=A..X</code>, <code>$F=a..z</code>, <code>$B=1..6</code>, <code>$L=A,B</code>, <code>$H=1..5</code>, <code>&lt;@H=...&gt;</code>) across <code>227</code> panels in <code>ZL3b-n.txt</code> maps <strong><code>50</code> intact physical calfskin bifolios</strong> (<code>18</code> surviving quires; <code>Q16[P]</code> <code>f91&ndash;92</code> and <code>Q18[R]</code> <code>f97&ndash;98</code> lost).
+          </p>
+        </div>
+
+        <div class="card" style="margin-bottom:1.25rem;">
+          <span class="card-badge badge-blue">External Referentiality Showdown &middot; Visual Twins &amp; Labels vs. Physical Calfskin Sessions (<a href=\"./test_referentiality.py" target="_blank" rel="noopener" style="color:inherit;"><code>test_referentiality.py</code></a>)</span>
+          <h3>Testing Line-Bounded Semantic Codebooks: Rare Stems Track Physical Calfskins (<code>Z = +7.29</code>), Not Painted Plants (<code>Z = -0.08</code>)</h3>
+          <p style="margin-bottom:0;">
+            To separate a line-bounded procedural codebook or botanical notation from non-referential workshop table walks, we pit illustrated subject matter directly against physical bifolio batching on base-skeleton-normalized <code>ZL3b-n.txt</code> (excluding Top-40/50 stopwords): (1) <strong>Within-Quire Label &harr; Prose Coupling (<code>Test A</code>):</strong> Across <code>277</code> plant, jar, and astrological content labels, same-page skeleton recurrence is <strong><code>6.86% (19 / 277)</code></strong> versus <strong><code>6.72% &plusmn; 1.07%</code></strong> across sibling pages of the exact same quire and hand (<strong><code>Z = +0.13, p = 0.5208</code></strong>; swapping strictly across faces of the same unfolded calfskin gives <code>Z = +0.49, p = 0.305</code>); (2) <strong>Cross-Quire Visual Twin Coupling (<code>Test B</code>):</strong> Across <code>27</code> canonical Petersen/Stolfi/Zandbergen Herbal &harr; Pharmaceutical "same plant" pairs matched on Hand, Currier dialect, and section across distant quires, rare-stem TF-IDF cosine is <strong><code>0.0452</code></strong> versus <strong><code>0.0457 &plusmn; 0.0057</code></strong> on matched non-twins (<strong><code>Z = -0.08, p = 0.5155</code></strong>; distant Pharma labels &rarr; Twin Herbal prose <code>Z = +0.06, p = 0.456</code>); and (3) <strong>Same Unfolded Calfskin, Different Plants (<code>Test C</code>):</strong> Different plants painted on the same flat Hand 1 Currier A calfskin score <strong><code>0.0795</code></strong> versus <strong><code>0.0578 &plusmn; 0.0030</code></strong> cross-quire (<strong><code>Z = +7.29</code></strong>; deduplicated to <code>17</code> non-centerfold skins against same-quire different-skin permutations: <code>0.0684 vs. 0.0582, Z = +2.80, p = 0.0035</code>). Most tellingly, Quire 3 bifolio mates <code>f18v</code> and <code>f23r</code> (two different plants on one skin) match at <strong><code>cos = 0.0894</code></strong>, whereas <code>f102r2</code> (Hand 1 Currier A, which re-draws <em>both</em> plants together as Fragments 212 &amp; 213) scores <strong><code>0.0451</code></strong> and <strong><code>0.0312</code></strong>.
+          </p>
+        </div>
+          <div class="card">
+            <span class="card-badge badge-green">Test 14A &middot; 50-Bifolio Physical Audit</span>
+            <h3>18 / 18 (100%) Pure Skins in Mixed Herbal Quires + 4 Multi-Hand / Dual-Table Bench Skins</h3>
+            <p>
+              Across all five mixed Currier A/B Herbal quires (<code>Q4[D], Q5[E], Q6[F], Q7[G], Q17[Q]</code>), <strong><code>18 / 18 (100.0%)</code></strong> intact bifolios are pure single-scribe, single-table skins nested together at gathering. Out of all <code>50</code> intact bifolios, <code>46 (92%)</code> are single-table and <code>4 (8%)</code> physically unite hands or tables on one skin: <code>Q8[H]-B1 (f57&harr;f66, H1+H5 keys)</code>, <code>Q8[H]-B2 (f58&harr;f65, H3 switching Table A&rarr;B)</code>, <code>Q14[N]-B1 (f85&harr;fRos&harr;f86, H2+H4)</code>, and <code>Q20[T]-B2 (f104&harr;f115, H2&rarr;H3 mid-page at f115r.13)</code>.
+            </p>
+          </div>
+          <div class="card">
+            <span class="card-badge badge-red">Test 14B &middot; 10,000 Within-(Hand, Quire) Permutations</span>
+            <h3>Unfolded Calfskin Halves (<code>Z = +8.36</code>) Beat Cross-Sheet Bound Page Turns (<code>Z = +0.61</code>)</h3>
+            <p>
+              On standard codex quires (<code>A..H, M, T</code>), non-centerfold conjugate halves of the same calfskin (<code>gap &ge; 2</code> leaves, <code>n = 118</code> directed face pairs across <code>30</code> deduplicated physical non-centerfold bifolios) match at <strong><code>0.9301</code></strong> (deduplicated bifolio mean <strong><code>0.9305</code></strong>; <code>Z = +8.36, p = 0.0001</code>; inner flat face <code>0.9356</code>; anti-confound centered 52-slot corr <code>+0.2671, Z = +8.60</code>), whereas consecutive bound reading turns across nested sheets (<code>Verso L &rarr; Recto L+1, n = 43</code>) score <strong><code>0.9171</code></strong> (<code>Z = +0.61, p = 0.267</code>, null; direct contrast <code>Z = +3.71, p = 0.0002</code>). Note on <code>Q8[H]-B2 (f58&harr;f65)</code>: <code>f65v</code> carries a small sample of <code>39</code> words (<code>4</code> <code>-edy</code> tokens) across <code>12</code> lost leaves (<code>f59&ndash;f64</code>), so flat-sheet workshop drafting rests on the full <code>30</code>-bifolio deduplicated comparison rather than any single low-count leaf.
+            </p>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Test 14C Stratum (Strict Odd-Line Fit &rarr; 100% Blind Even-Line Evaluation)</th>
+                <th>Items (<code>K</code>)</th>
+                <th>Blind Even-Line Reconstructed</th>
+                <th>Current Bound Order (Even Lines)</th>
+                <th>Blind Gain &amp; Key Codicological Recovery</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong><code>Table A</code> Quire-Blocks (All Hands)</strong></td>
+                <td><code>12</code></td>
+                <td><strong><code>0.9759 (Z = +4.84, p = 0.0001)</code></strong></td>
+                <td><code>0.9588 (Z = +1.47, p = 0.074)</code></td>
+                <td><strong><code>+3.36&sigma;</code></strong>; <code>Q5&rarr;Q2&rarr;Q3&rarr;Q6&rarr;Q4&rarr;Q1&rarr;Q7&rarr;Q17H&rarr;Q15H&rarr;Q19P&rarr;Q15P&rarr;Q8(f58)</code></td>
+              </tr>
+              <tr>
+                <td><strong><code>Table A</code> Quire-Blocks (Scribe 1 Only)</strong></td>
+                <td><code>11</code></td>
+                <td><strong><code>0.9793 (Z = +3.91, p = 0.0001)</code></strong></td>
+                <td><code>0.9698 (Z = +1.92)</code></td>
+                <td><strong><code>+1.98&sigma;</code></strong>; regroups Large-Plant Herbal (<code>Q15/Q17</code>) before Small-Jar Pharma</td>
+              </tr>
+              <tr>
+                <td><strong><code>Table B</code> Quire-Blocks (All Hands)</strong></td>
+                <td><code>11</code></td>
+                <td><strong><code>0.9619 (Z = +4.26, p = 0.0001)</code></strong></td>
+                <td><code>0.9412 (Z = -0.35, noise!)</code></td>
+                <td><strong><code>+4.62&sigma;</code></strong>; <code>Q8(f65v)&rarr;Q8(f57/f66 Key)&rarr;Q4B&rarr;Q6B(H5)&rarr;Q6B(H2)&rarr;Q14(Cosmo)&rarr;Q5B&rarr;Q7B&rarr;Q17B&rarr;Q20&rarr;Q13</code></td>
+              </tr>
+              <tr>
+                <td><strong>Scribe 1 Intact Physical Bifolios (<code>&ge;35</code> words/half)</strong></td>
+                <td><code>26</code></td>
+                <td><strong><code>Z = +6.96 (p = 0.0001)</code></strong></td>
+                <td><code>Z = +1.98</code></td>
+                <td><strong><code>+4.98&sigma;</code></strong> (<code>27</code> total before <code>&lt;35</code>-word filter); confirms flat-sheet drafting</td>
+              </tr>
+              <tr>
+                <td><strong>Scribe 1 All <code>Table A</code> Panels (and <code>K=95</code> Herbal-A)</strong></td>
+                <td><code>112</code></td>
+                <td><strong><code>0.8011 (Z = +11.09, p = 0.0001)</code></strong></td>
+                <td><code>0.7950 (Z = +9.17)</code></td>
+                <td><strong><code>+1.91&sigma;</code></strong> (Herbal-A <code>Z = +9.12</code>); Quire 1 at <code>#6/12</code>, single-page <code>f1r</code> near Pharma-A</td>
+              </tr>
+              <tr>
+                <td><strong>Scribe 2 Bathhouse <code>Q13[M]</code> Panels</strong></td>
+                <td><code>20</code></td>
+                <td><strong><code>0.9493 (Z = +4.36, p = 0.0001)</code></strong></td>
+                <td><code>0.9437 (Z = +2.45)</code></td>
+                <td><strong><code>+1.91&sigma;</code></strong>; blindly reunites <code>f76v&harr;f83r</code> (13 pp.), <code>f77r&harr;f82r</code> (10 pp.), <code>f81r&harr;f78v</code></td>
+              </tr>
+              <tr>
+                <td><strong>Scribe 3 Starred Recipes <code>Q20[T]</code> Panels</strong></td>
+                <td><code>23</code></td>
+                <td><strong><code>0.9626 (Z = +6.41, p = 0.0001)</code></strong></td>
+                <td><code>0.9558 (Z = +4.67)</code></td>
+                <td><strong><code>+1.74&sigma;</code></strong> (0-param sheet order <code>Z = +6.56</code>); blindly reunites <code>f103v&harr;f116r</code> (21 pp.) &amp; <code>f104v&harr;f115r</code> (17 pp.)</td>
+              </tr>
+              <tr>
+                <td><strong>Scribe 4 Zodiac Sign Wheels (<code>Pisces &rarr; Sagittarius</code>)</strong></td>
+                <td><code>10</code></td>
+                <td><code>0.8786 (Z = +0.08)</code></td>
+                <td><strong><code>0.8858 (Z = +1.66; Full Z = +1.93)</code></strong></td>
+                <td>Intact March-start calendar order preserved (<code>&rho; = +0.83</code> with global full-text TSP)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="experts-strike14-container" class="card" style="margin-top:1.15rem;">
+          <p>Loading Strike 14 production phase details from <code>/data/forensic_data.json</code>&hellip;</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Alternative Generative Models & Control Baselines -->
+    <section id="controls-tech" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Section 6 &middot; Boundary Conditions, Alternative Generative Models &amp; Multi-Transcriber Audit</div>
+          <h2>Testing Against No-Chart Self-Citation ("Model B"), Polyphonic Autokey Boundaries &amp; Non-EVA Transcriptions</h2>
+          <p class="section-lead">
+            Every statistic on this site can be reproduced directly from raw <code>ZL3b-n.txt</code> in &sim;3 seconds with zero precomputed files via <a href=\"./reproduce.py" target="_blank" rel="noopener"><code>/reproduce.py</code></a> (standard library Python 3). Below we document three critical stress tests separating shared two-table workshop production from table-free self-citation, positional calligraphy, and custom high-homophony ciphers.
+          </p>
+        </div>
+
+        <div class="card" style="margin-bottom:1.25rem;">
+          <span class="card-badge badge-green">Holdout &amp; Coupling Showdown &middot; Shared External Table vs. No-Chart Self-Citation ("Model B")</span>
+          <h3>Why Freehand Prefix/Suffix Slot Recombination + On-Page Self-Citation Cannot Replace Shared Reference Tables</h3>
+          <p>
+            A natural counter-model ("Model B") eliminates physical charts and posits that scribes shared only Zipf-weighted starter and ending slot lists, mutating one prefix or suffix mid-line and resetting from a 4-word paragraph memory pool at each margin. Testing Model B directly against <code>ZL3b-n.txt</code> (using algebraically disjoint 3-slot parsing, strict joint two-slot filters, and Dirichlet / shuffle-centered Empirical-Bayes smoothing in <a href=\"./reproduce.py" target="_blank" rel="noopener"><code>/reproduce.py</code></a>) exposes four structural failures: (1) across 300 <strong>disjoint non-empty-Core 3-slot pairs</strong> (<code>Prefix &times; Ending</code>, <code>Prefix &times; Core</code>, <code>Core &times; Ending</code>; zero parser structural zeros, expected-proportional Dirichlet smoothing), within-word slot couplings correlate at <strong><code>r = +0.9138</code></strong> between Scribe 2 (<code>46</code> folios) and Scribe 3 (<code>31</code> folios) versus an empirical independent-slot permutation null of <strong><code>+0.0036 &plusmn; 0.0796</code> (<code>Z = +11.43</code>)</strong>, and <strong><code>76.15%</code> (<code>8,344 / 10,957</code>)</strong> of Scribe 3's tokens are exact surface words also written by Scribe 2; (2) deleting both line-initial and line-final tokens (<code>ln[1:-1]</code>) and filtering strictly for <strong>joint two-slot jumps (<code>r<sub>1</sub> &ne; r<sub>2</sub></code> and <code>c<sub>1</sub> &ne; c<sub>2</sub></code>)</strong>, shuffle-centered transition PMIs <code>log<sub>2</sub>((n<sub>ij</sub> + 5)/(E<sub>shuf</sub> + 5))</code> correlate at <strong><code>r = +0.4082</code></strong> versus a within-line shuffle null of <strong><code>+0.0017 &plusmn; 0.0526</code> (<code>Z = +7.73</code>; <code>r = +0.5594, Z = +11.23</code> on full margin-stripped lines)</strong>; (3) every major prose hand shares a <strong><code>1.70&times;&ndash;2.04&times;</code> one-way forward <code>sh- &rarr; qo-</code> directional asymmetry</strong> (Hand 1 <code>139 vs 73 = 1.90&times;</code>; Hand 2 <code>405 vs 238 = 1.70&times;</code>; Hand 3 <code>298 vs 146 = 2.04&times;</code>) impossible under symmetric 1-slot edit mutation (<code>1.00&times;</code>); and (4) on a <strong>50/50 Scribe 3 folio holdout</strong> (<code>N = 5,525</code> words), Scribe 2's external table beats pure 20-word on-page self-citation by <strong><code>+5,056 bits</code></strong> (<code>6.65 vs. 7.40</code> bits/word; <strong><code>+1.15 bits/word</code> on Line 1 of blank folios</strong> where zero prior words exist on the page to self-cite), while a <strong>hybrid model (external table + 15% on-page recency cache)</strong> achieves the best cross-scribe fit (<code>6.596 bits/word</code>). Meanwhile, the <code>16 &times; 16</code> interactive UI grid is a grouped summary view of a combinatorial 3-slot system (<code>22 Starters &times; 25 Normalized Cores &times; 28 Endings = 15,400</code> base combinations + free <code>e/ee, i/ii</code> variation, with Top 500 base skeletons covering <code>73.0%</code> of tokens and generating the <code>68.6%&ndash;70.8%</code> single-use hapax tail).
+          </p>
+        </div>
+
+        <div class="card" style="margin-bottom:1.25rem;">
+          <span class="card-badge badge-blue">External Referentiality Showdown &middot; Visual Twins &amp; Labels vs. Physical Calfskin Sessions (<a href=\"./test_referentiality.py" target="_blank" rel="noopener" style="color:inherit;"><code>test_referentiality.py</code></a>)</span>
+          <h3>Testing Line-Bounded Semantic Codebooks: Rare Stems Track Physical Calfskins (<code>Z = +7.29</code>), Not Painted Plants (<code>Z = -0.08</code>)</h3>
+          <p style="margin-bottom:0;">
+            To separate a line-bounded procedural codebook or botanical notation from non-referential workshop table walks, we pit illustrated subject matter directly against physical bifolio batching on base-skeleton-normalized <code>ZL3b-n.txt</code> (excluding Top-40/50 stopwords): (1) <strong>Within-Quire Label &harr; Prose Coupling (<code>Test A</code>):</strong> Across <code>277</code> plant, jar, and astrological content labels, same-page skeleton recurrence is <strong><code>6.86% (19 / 277)</code></strong> versus <strong><code>6.72% &plusmn; 1.07%</code></strong> across sibling pages of the exact same quire and hand (<strong><code>Z = +0.13, p = 0.5208</code></strong>; swapping strictly across faces of the same unfolded calfskin gives <code>Z = +0.49, p = 0.305</code>); (2) <strong>Cross-Quire Visual Twin Coupling (<code>Test B</code>):</strong> Across <code>27</code> canonical Petersen/Stolfi/Zandbergen Herbal &harr; Pharmaceutical "same plant" pairs matched on Hand, Currier dialect, and section across distant quires, rare-stem TF-IDF cosine is <strong><code>0.0452</code></strong> versus <strong><code>0.0457 &plusmn; 0.0057</code></strong> on matched non-twins (<strong><code>Z = -0.08, p = 0.5155</code></strong>; distant Pharma labels &rarr; Twin Herbal prose <code>Z = +0.06, p = 0.456</code>); and (3) <strong>Same Unfolded Calfskin, Different Plants (<code>Test C</code>):</strong> Different plants painted on the same flat Hand 1 Currier A calfskin score <strong><code>0.0795</code></strong> versus <strong><code>0.0578 &plusmn; 0.0030</code></strong> cross-quire (<strong><code>Z = +7.29</code></strong>; deduplicated to <code>17</code> non-centerfold skins against same-quire different-skin permutations: <code>0.0684 vs. 0.0582, Z = +2.80, p = 0.0035</code>). Most tellingly, Quire 3 bifolio mates <code>f18v</code> and <code>f23r</code> (two different plants on one skin) match at <strong><code>cos = 0.0894</code></strong>, whereas <code>f102r2</code> (Hand 1 Currier A, which re-draws <em>both</em> plants together as Fragments 212 &amp; 213) scores <strong><code>0.0451</code></strong> and <strong><code>0.0312</code></strong>.
+          </p>
+        </div>
+        <div class="verdict-grid" style="margin-bottom:1.25rem;">
+          <div class="card">
+            <span class="card-badge badge-blue">Track 1 &middot; Empirical Survivors &amp; Necessary Qualifications</span>
+            <h3>Lag-1 Boundary Reset Holds; Interior Paragraph Patch Persists (<code>Z = +8.01</code>)</h3>
+            <p>
+              <strong>Empirical robustness checks:</strong> Across <code>K &isin; {25, 50, 100, 200, 400}</code>, <code>&lt;-&gt;</code>-split raw words, position-aware margin stripping, Miller&ndash;Madow correction, and Cram&eacute;r's <code>V</code> (<code>z = -0.78..+1.84, p &ge; 0.11</code>), strictly adjacent lag-1 word coupling across line wraps genuinely collapses by <code>~80%&ndash;100%</code> (while chapter-stratified 9-word-wrapped medieval books retain <code>130.85%</code> mean MI), and deduplicated physical bifolios (<code>n = 30</code>) beat cross-sheet bound page turns (<code>0.9305 vs. 0.9171</code>).
+            </p>
+            <p style="margin-bottom:0; font-size:0.89rem; color:var(--ink-muted);">
+              <strong>Necessary qualifications integrated:</strong> (1) Consecutive lines inside a paragraph are <em>not</em> memoryless across interior vocabulary: stripping both margin tokens (<code>ln[1:-1]</code>), same-paragraph consecutive lines share higher stem Jaccard than same-folio different-paragraph lines (<code>0.0479 vs. 0.0362, Z = +8.20, p = 0.0002</code> across <code>159</code> folios) and beat <code>Lag-3+</code> lines inside <code>339</code> long paragraphs (<code>0.0491 vs. 0.0347, Z = +8.01</code>) &mdash; reflecting the scribe's finger lingering in a local chart neighborhood during a paragraph while resetting adjacent word chains at each margin; (2) Zodiac wheel similarity (<code>12B-3</code>) reflects sign-specific label vocabularies (<code>+10.37&sigma;</code> on non-adjacent same-wheel pairs vs. <code>z = +1.33&sigma;</code> within-wheel lag-1); and (3) <code>Odd &rarr; Even</code> seriation (<code>14C</code>) also scores <code>+9.65&sigma;</code> on multi-section topical prose, so physical flat-skin drafting rests specifically on conjugate-bifolio superiority (<code>14B</code>).
+            </p>
+          </div>
+
+          <div class="card">
+            <span class="card-badge badge-red">Track 2 &middot; High-Homophony Autokey Counter-Model &amp; White-Box Solver</span>
+            <h3>Engineered 2,200-Stem Autokey Fools Generic Solvers &mdash; Yet Yields Zero Plaintext on Real Voynich</h3>
+            <p>
+              <strong>Blind-solver boundary exposed:</strong> Generic C-SIMD solvers that bucket rare types beyond Top-128 (<code>53.5%</code> token collision), assume ASCII outer ring order, or penalize emission rates <code>r &lt; 1.15</code> cannot blindly crack an engineered high-homophony <strong>2,200-stem <code>Table B</code> + keyword-mixed 20-notch Alberti ring (<code>SALERNIT...</code>) running-sum autokey cipher</strong> where left-margin opener <code>W<sub>0</sub></code> independently seeds each line and <code>1.05%</code> same-stem stutters mark 0-move nulls (<code>100.0%</code> deterministic Latin roundtrip across <code>4,723</code> chars; all <code>9 / 9</code> generic blind solvers score <code>z = -2.60..+1.36&sigma;</code>).
+            </p>
+            <p style="margin-bottom:0; font-size:0.89rem; color:var(--ink-muted);">
+              <strong>Testing real Voynich for that exact channel:</strong> Running a dedicated <strong>white-box polyphonic autokey SA solver</strong> directly on <code>Raw_Currier_B_Starred_Recipes</code> and <code>Raw_Currier_A_Herbal</code> (for Medieval Latin and Bavarian MHG) recovers <strong>zero readable plaintext</strong> (<code>DP &ge; 4 = 0.73%&ndash;5.72%</code>, garbled strings such as <code>"ltfgbtmpgu"</code>, <code>"dluoretder"</code>). Moreover, a stationary 20-residue polyphonic key forces uniform residue usage across folios, exhibiting <strong>zero page-to-page TF-IDF drift (<code>-0.00036</code> vs. real Hand 3's <code>+0.02766</code>)</strong> and failing to explain why pre-painted drawings and Line-1 blank headroom govern glyph morphology.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Scope, Falsifiability & Bibliography -->
+    <section id="refs" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Section 7 &middot; Scientific Scope, Falsifiability &amp; Prior Literature</div>
+          <h2>Boundary Conditions &amp; Scholarly References</h2>
+        </div>
+
+        <div class="callout">
+          <p style="margin-top:0;">
+            <strong>1. Empirical Scope &amp; Boundary Conditions:</strong> Across 14 tested Eurasian, Semitic, and East Asian language baselines, documented 15th-century cipher classes (monoalphabetic, homophonic, positional syllabary, static and mixed 1/2-letter null-slot Naibbe, rotating Alberti disks, Trithemius columns/acrostics, 5-bit Baconian bitstreams, plus white-box line-seeded polyphonic autokey testing), and medical shorthand ledgers, Beinecke MS 408 yields zero recoverable plaintext while exhibiting 2D physical layout rules (<code>14.67&times;</code> interior Line-1 <code>p/f</code> headroom plumes, <code>2.87&times;</code> early closers against pre-painted obstacles, <code>4.32&times;</code> <code>y-</code> openers across <code>742</code> mid-line stem hops, standalone margin row keys, and lag-1 right-margin reset paired with local chart-patch persistence). While no finite suite of blind solvers can mathematically prove the non-existence of an arbitrary unattested batch-rekeyed private codebook intentionally programmed to mimic every 2D scribal filler habit, the two-chart workshop model accounts parsimoniously for all paleographic, codicological, and statistical observables without unrecovered secret machinery.
+          </p>
+          <p style="margin-bottom:0;">
+            <strong>2. Key References &amp; Foundational Scholarship:</strong><br/>
+            &bull; <strong>Currier, P. (1976).</strong> <em>New Research on the Voynich Manuscript: Proceedings of a Seminar.</em> (First identification of Currier A/B dialects and the physical line as a self-contained functional unit with zero cross-line carry.)<br/>
+            &bull; <strong>Davis, L. F. (2020).</strong> "How Many Glyphs and How Many Scribes? Digital Paleography and the Voynich Manuscript." <em>Manuscript Studies</em> 5(1), 164&ndash;180. (Five-scribe classification <code>Hands 1&ndash;5</code>.)<br/>
+            &bull; <strong>Zandbergen, R. &amp; Landini, G. (1998&ndash;2025).</strong> <em>EVA (Extensible Voynich Alphabet) &amp; IVTFF v2.0 Transliteration Corpus (<code>ZL3b-n.txt</code>).</em> voynich.nu.<br/>
+            &bull; <strong>Bowern, C. &amp; Lindemann, L. (2021).</strong> "The Linguistics of the Voynich Manuscript." <em>Annual Review of Linguistics</em> 7, 285&ndash;308.<br/>
+            &bull; <strong>Timm, T. &amp; Schinner, A. (2020).</strong> "A Possible Generating Algorithm of the Voynich Manuscript." <em>Cryptologia</em> 44(1), 1&ndash;19. (Refuted on vertical on-page eye-copying in Strike 12D, while confirming local edit-step transitions.)<br/>
+            &bull; <strong>Rugg, G. (2004).</strong> "An Elegant Hoax? A Possible Solution to the Voynich Manuscript." <em>Cryptologia</em> 28(1), 31&ndash;46. (3-slot Cardan grille rejected on 29&times; minimal-edit run deficit in Strike 11B-3 in favor of stateful 2-chart table walk.)<br/>
+            &bull; <strong>Greshko, M. (2025).</strong> "The Naibbe Cipher: A Playing-Card Verbose Cipher Model for Voynichese." <em>Cryptologia</em>. (Tested in both static 2-letter and mixed 45%/55% null-slot paragraph/line-resetting forms in Strikes 11C-2 &amp; 12D-1.)
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <strong>Hinds</strong> &middot; MS 408 Workshop Forensics (2026) &middot;
+      <a href="./">&larr; Back to Plain-English Visual Guide</a> &middot;
+      <a href=\"./data/forensic_data.json" target="_blank" rel="noopener">Download Raw JSON Dataset</a>
+    </div>
+  </footer>
+
+  <script src=\"./app.js"></script>
+</body>
+</html>

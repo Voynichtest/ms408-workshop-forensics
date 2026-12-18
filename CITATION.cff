@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this replication suite or dataset in academic work, please cite it using the metadata below."
+title: "MS 408 Workshop Forensics: Layout Mechanics, Cross-Scribe Slot Coupling, and Visual-Twin Referentiality in the Voynich Manuscript"
+type: software
+authors:
+  - family-names: "Hinds"
+date-released: "2026-12-18"
+version: "1.0.0"
+repository-code: "https://github.com/Voynichtest/ms408-workshop-forensics"
+url: "https://voynichtest.github.io/ms408-workshop-forensics/"
+license: MIT
+keywords:
+  - Voynich Manuscript
+  - Beinecke MS 408
+  - codicology
+  - digital paleography
+  - quantitative linguistics
+  - historical cryptology

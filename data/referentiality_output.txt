@@ -1,0 +1,54 @@
+=== python3 test_referentiality.py ===
+Parsed 226 folios/panels (206 with >=25 prose words).
+
+TEST A: WITHIN-QUIRE LABEL-TO-PROSE COUPLING (Same Quire + Same Hand Null)
+   Strata tested (>=2 labeled prose pages in same Quire/Hand): 3 strata, 277 content labels
+   Same-Page Label -> Prose Skeleton Hit Rate:   6.86% (19/277)
+   Same-Quire Sibling Page Null Mean +/- SD:     6.72% +/- 1.07%
+   Result: Z = +0.13, permutation p = 0.5208
+
+TEST B: CROSS-QUIRE VISUAL TWIN COUPLING (Same Painted Plant, Distant Skins)
+   Verified Herbal <-> Pharma Twin Pairs tested: 27 pairs
+   Visual Twin Rare-Stem TF-IDF Cosine:          0.0452
+   Hand/Dialect/Section-Matched Non-Twin Null:   0.0457 +/- 0.0057
+   Result: Z = -0.08, permutation p = 0.5155
+   Spotlight (f18v & f23r -> f102r2): cos(f18v,f102r2)=0.0451, cos(f23r,f102r2)=0.0312 vs cos(f18v,f23r same skin)=0.0894
+
+TEST C: POSITIVE CONTROL — SAME UNFOLDED CALFSKIN, DIFFERENT PLANTS (Hand 1 Herbal A)
+   Same-Bifolio Different-Plant Pairs (145 pairs):  TF-IDF Cosine = 0.0795
+   Cross-Quire Different-Plant Baseline:         TF-IDF Cosine = 0.0578 +/- 0.0030
+   Result: Z = +7.29
+
+=== python3 reproduce.py ===
+Loaded ZL3b-n.txt: 206 prose folios/panels, 35,021 prose tokens.
+
+1. PER-SCRIBE CONSISTENCY (Testing Currier A Hand 1 & Folio 1r vs. Currier B Hands 2-3)
+   Hand 1   (112 fols) | Line-1 mid p/f: 17.53% vs 1.24% (14.12x) | Lev<=2 mid-line=14.30% vs wrap=7.99%
+   Hand 2   ( 46 fols) | Line-1 mid p/f: 19.51% vs 1.32% (14.73x) | Lev<=2 mid-line=12.44% vs wrap=8.24%
+   Hand 3   ( 31 fols) | Line-1 mid p/f: 16.68% vs 1.13% (14.70x) | Lev<=2 mid-line=10.73% vs wrap=5.27%
+   Hand 4   (  9 fols) | Line-1 mid p/f:  9.65% vs 2.32% ( 4.16x) | Lev<=2 mid-line=14.66% vs wrap=6.35%
+   Hand 5   (  7 fols) | Line-1 mid p/f: 33.58% vs 2.01% (16.69x) | Lev<=2 mid-line=11.92% vs wrap=1.28%
+   Hand f1r (  1 fols) | Line-1 mid p/f: 18.18% vs 5.26% ( 3.45x) | Lev<=2 mid-line=13.51% vs wrap=0.00%
+
+2. STRIPPING POSITIONAL MARGIN CALLIGRAPHY (y-, p/f->t/k, -am/-om/-m/-dy; NO -edy collapse)
+   Within-Line Excess MI:            +0.07378 bits (100.0%)
+   Line-Wrap (Last -> First) MI:     +0.00578 bits (+7.8% kept -> 92.2% drop)
+   Skip-Opener (Last -> 2ndWord) MI: -0.00052 bits (-0.7% kept)
+   Plant-Stem Hops (<->): y- right after stem = 14.48% (108/746) vs normal mid-line 3.67% (3.94x)
+
+3. SHARED EXTERNAL TABLE vs. FREEHAND SLOT SELF-CITATION ('MODEL B')
+   Disjoint Non-Empty-Core 3-Slot Within-Word PMI (S2 vs S3): r = +0.9138 | Empirical Independent-Slot Null = +0.0036 +/- 0.0796 (Z = +11.43)
+   Strict Joint (r1!=r2 & c1!=c2) Interior ln[1:-1] Shuffle-Centered PMI: r = +0.4082 | Within-Line Shuffle Null = +0.0017 +/- 0.0526 (Z = +7.73)
+   Strict Joint (r1!=r2 & c1!=c2) Full Margin-Stripped Shuffle-Centered PMI: r = +0.5594 | Within-Line Shuffle Null = -0.0023 +/- 0.0500 (Z = +11.23)
+   Scribe 3 tokens whose EXACT full word also appears in Scribe 2: 76.15% (8344/10957)
+   Hand 1 Directional Asymmetry: (sh- -> qo-) = 139 vs (qo- -> sh-) =  73 (1.90x one-way; symmetric edit mutation = 1.00x)
+   Hand 2 Directional Asymmetry: (sh- -> qo-) = 405 vs (qo- -> sh-) = 238 (1.70x one-way; symmetric edit mutation = 1.00x)
+   Hand 3 Directional Asymmetry: (sh- -> qo-) = 298 vs (qo- -> sh-) = 146 (2.04x one-way; symmetric edit mutation = 1.00x)
+
+4. COMBINATORIAL 3-SLOT CAPACITY & ~70% HAPAX TAIL
+   Prose vocabulary: 7,170 unique word types, 4,918 hapax legomena (68.6%)
+   Top 500 base skeletons (collapsing e/ee, i/ii, p/f plumes) cover 73.00% of all tokens
+   22 Starters x 25 Normalized Cores x 28 Endings = 15,400 base combinations (16x16 UI grid is a grouped 2D summary map, not a 256-word ceiling)
+
+5. FOLIO 76r MARGIN ROW-HEADER CHECK
+   Standalone 'q' in prose: 0 / 35,021 tokens | Folio 76r *L0 margin column: ['s', 'd', 'q', 's', 'o', 'l', 'k', 'r', 's']
