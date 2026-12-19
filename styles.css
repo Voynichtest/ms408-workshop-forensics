@@ -1397,3 +1397,23 @@ table.cheat-grid td.cell-prev {
     white-space: nowrap;
   }
 }
+
+/* Smooth iOS mobile nav & overflow guard */
+html, body {
+  overflow-x: hidden;
+}
+.nav-links {
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.nav-links::-webkit-scrollbar {
+  display: none;
+}
+.sim-select {
+  max-width: 100%;
+}
+.cheat-grid-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
